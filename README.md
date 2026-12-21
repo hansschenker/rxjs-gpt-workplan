@@ -1,6 +1,6 @@
 # RxJS workplan
 
-**CF · OP · B**  
+**CF · OP · B · AD**  
 RxJS 7.8.2 · Last checked 21 December 2026
 
 **Next session** — [CF-08](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-08.md), [CF-09](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-09.md) and [CF-10](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-10.md), followed by a final review. [Last session](#session-review--21-december-2026) · [Session format](#session-format)
@@ -15,6 +15,7 @@ RxJS 7.8.2 · Last checked 21 December 2026
 | [OP · Behavioral verification](#operator-knowledge) | 113 of 114 names verified within scope. | Review the OP-04 exception for `sequenceEqual`. | No |
 | [B · Supercards](#supercard-buckets) | B01 has 5 cards written, 0 verified. B02 through B17 are planned. | Test B01 and review the four remaining designs. | No |
 | [B · Clean Code](#clean-code-batches) | B-01 through B-04 verified, covering 12 operators. | Prepare B-05 on `skip`, `skipWhile` and `skipUntil`. | No |
+| [AD · Advanced Operator Documentation](#advanced-operator-documentation) | `withLatestFrom` reference complete; 0 of 20 AD pages complete. | [AD-01](https://github.com/hansschenker/rxjs-docs/blob/main/ROADMAP.md#next-session) — `combineLatestWith`. | No |
 
 **Complete** applies to the work named in each row. Change it to **Yes** when the linked project records the required review or verification. Keep finished rows so the next session can start where the last one ended.
 
@@ -148,15 +149,87 @@ The inventory counts cards by operator source file. The `onErrorResumeNextWith` 
 
 The test counts are cumulative. Four batches cover 12 verified operators. Add later batches as their scope is agreed.
 
+## Advanced Operator Documentation
+
+[AD-01–AD-20 roadmap](https://github.com/hansschenker/rxjs-docs/blob/main/ROADMAP.md) · [Common operator template](https://github.com/hansschenker/rxjs-docs/blob/main/templates/operator.md) · [Completed reference: withLatestFrom](https://github.com/hansschenker/rxjs-docs/blob/main/operators/withLatestFrom.md) · [A4 print validator](https://github.com/hansschenker/rxjs-docs/blob/main/scripts/print_operator.py)
+
+**0 of 20 AD pages complete according to the roadmap.** The completed `withLatestFrom` reference is the baseline, not an AD milestone. **Next AD session: AD-01 — `combineLatestWith`.** Compare its trigger policy with `withLatestFrom`: after readiness, any input can trigger the former, while only the primary input triggers the latter. Their tuple output types alone cannot reveal this behavior.
+
+**One operator. One mental model. One A4 page.** The common template makes operators comparable by keeping the same ten behavior dimensions in the same order:
+
+1. Intention
+2. Family / topology
+3. Type (succinct Operator Type Notation)
+4. Parameters
+5. Trigger / time
+6. Selection / cardinality
+7. State
+8. Output
+9. Termination
+10. Lifetime / sharing
+
+The AD series is the concise, human-facing documentation layer, distinct from the OP semantic inventory, Supercard visual design, and Clean Code implementation series. It reuses their evidence where relevant without conflating their completion statuses.
+
+### Six semantic groups
+
+| Range | Semantic group |
+| --- | --- |
+| AD-01–AD-04 | Source Coordination |
+| AD-05–AD-08 | Higher-Order Computation |
+| AD-09–AD-10 | Reactive State & Recursion |
+| AD-11–AD-14 | Temporal Gating |
+| AD-15–AD-17 | Batching, Chunking & Grouping |
+| AD-18–AD-20 | Recovery & Distribution |
+
+<details>
+<summary>Show all 20 AD milestones</summary>
+
+| ID | Operator | Semantic behavior | Status | Complete |
+| --- | --- | --- | --- | :---: |
+| AD-01 | `combineLatestWith` | Combine latest values on any input emission after readiness | Next | No |
+| AD-02 | `zipWith` | Combine values by corresponding sequence positions | Planned | No |
+| AD-03 | `forkJoin` | Combine final values after all sources complete, if each emitted | Planned | No |
+| AD-04 | `raceWith` | Select the first emitting source; early termination can end the race | Planned | No |
+| AD-05 | `mergeMap` | Allow overlapping inner executions | Planned | No |
+| AD-06 | `switchMap` | Retain only the latest inner execution | Planned | No |
+| AD-07 | `concatMap` | Queue inner executions | Planned | No |
+| AD-08 | `exhaustMap` | Ignore new inputs while busy | Planned | No |
+| AD-09 | `mergeScan` | Accumulate state through potentially concurrent inner executions | Planned | No |
+| AD-10 | `expand` | Recursively generate reactive values | Planned | No |
+| AD-11 | `debounce` | Retain the latest value after a dynamically controlled quiet period | Planned | No |
+| AD-12 | `throttle` | Gate values using a dynamic duration | Planned | No |
+| AD-13 | `audit` | Emit the latest value when a dynamic duration emits | Planned | No |
+| AD-14 | `sample` | Select the latest new value on an external trigger | Planned | No |
+| AD-15 | `bufferToggle` | Collect values into dynamically opened and closed batches | Planned | No |
+| AD-16 | `windowToggle` | Distribute values into dynamically opened and closed chunks | Planned | No |
+| AD-17 | `groupBy` | Partition values into keyed Observables | Planned | No |
+| AD-18 | `retry` | Reconnect after an error, subject to its retry policy | Planned | No |
+| AD-19 | `share` | Share an execution through a configurable connection policy | Planned | No |
+| AD-20 | `shareReplay` | Share an execution and replay retained values | Planned | No |
+| **Total** | **20 operators** | | **0/20 complete** | **No** |
+
+</details>
+
+### AD definition of done
+
+- Ten concise behavior statements in the common order, including compact type notation.
+- One focused marble diagram and one minimal, explicitly typed TypeScript example with meaningful output.
+- Essential boundary conditions and a comparison with a closely related operator.
+- Verify the behavior against the pinned RxJS 7.8.2 implementation and relevant tests; distinguish executed tests from expected properties.
+- Use the print validator to check that the rendered documentation occupies exactly one A4 page.
+- Commit the Markdown page in [rxjs-docs](https://github.com/hansschenker/rxjs-docs), link the evidence and update the original AD roadmap and this workplan.
+
+The roadmap specifies **one operator per session**, originally aiming for one per day with adaptable pace. Preserve that cadence as an exception to the general three-item research-session format. Follow Intuition → Specification → Verification → Final Review for each AD page. The AD roadmap remains the authority for its status.
+
 ## Session format
 
-Work on **three numbered items, then hold a final review**. Keep the original series IDs. Choose three consecutive items where possible. If one requires more evidence, leave it open and record what would settle it.
+Work on **three numbered items, then hold a final review**. For AD, follow its original one-operator-per-session roadmap and review that page before proceeding. Keep the original series IDs. Choose three consecutive items where possible. If one requires more evidence, leave it open and record what would settle it.
 
 1. **Intuition** — explain each item with a concrete example and predict the outcome.
 2. **Specification** — state the expected behavior, the assumptions and a case that would contradict it.
 3. **Verification** — check each prediction independently and link the evidence in the corresponding row.
 
-**Final review** — summarize what the three items taught us, what remains open and which three items come next. Update the date, summary and **Complete** column. Keep OP review separate from behavioral verification. Identify the project for each B item.
+**Final review** — summarize what the three items taught us, what remains open and which items come next (three by default, one for AD). Update the date, summary and **Complete** column. Keep OP review separate from behavioral verification. Identify the project for each B item.
 
 ## Session review — 21 December 2026
 
