@@ -1,0 +1,152 @@
+# RxJS workplan
+
+**CF · OP · B**  
+RxJS 7.8.2 · Last checked 21 December 2026
+
+## Where to resume
+
+| Series | Current position | Next step | Complete |
+| --- | --- | --- | :---: |
+| [CF · Conceptual Foundations](#conceptual-foundations) | 5 of the original 6 accepted. CF-07 is reserved. CF-08 through CF-15 are proposals. | Review CF-06 and the original synthesis, then write CF-07. | No |
+| [OP · Pipeable operator catalogue](#operator-knowledge) | All 22 sessions reviewed. All 114 public names mapped. | No further OP session is scheduled. | **Yes** |
+| [OP · Behavioral verification](#operator-knowledge) | 113 of 114 names verified within scope. | Review the OP-04 exception for `sequenceEqual`. | No |
+| [B · Supercards](#supercard-buckets) | B01 has 5 cards written, 0 verified. B02 through B17 are planned. | Test B01 and review the four remaining designs. | No |
+| [B · Clean Code](#clean-code-batches) | B-01 through B-04 verified, covering 12 operators. | Prepare B-05 on `skip`, `skipWhile` and `skipUntil`. | No |
+
+**Complete** applies to the work named in each row. Change it to **Yes** when the linked project records the required review or verification. Keep finished rows so the next session can start where the last one ended.
+
+The two B lists use similar numbers. **B01** identifies a Supercard bucket. **B-01** identifies an implementation batch shared by RxJS Explained and Clean Code.
+
+## Conceptual Foundations
+
+[Chapter index](https://github.com/hansschenker/rxjs-cf) · [Original acceptance record](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-SYNTHESIS.md#acceptance-record) · [CF-01 through CF-15 synthesis](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-01-15-INSIGHTS.md)
+
+The original agreement covers CF-01 through CF-06. All six have passed their scoped technical checks. In this table **Complete** means the project also records conceptual acceptance. Later proposals have their own review status.
+
+| ID | Foundation | Evidence or remaining work | Complete |
+| --- | --- | --- | :---: |
+| [CF-01](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-01.md) | Causality and Consistency | Accepted within scope. | Yes |
+| [CF-02](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-02.md) | Reactive Composition Algebra | Accepted within scope. | Yes |
+| [CF-03](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-03.md) | Global Workflow Semantics | Accepted within scope. | Yes |
+| [CF-04](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-04.md) | Feedback and Control Theory | Accepted within scope. | Yes |
+| [CF-05](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-05.md) | Semantic Equivalence | Accepted within scope. | Yes |
+| [CF-06](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-06.md) | Semantic Correctness and Verification | [Checks passed](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-06-evidence.md). Final conceptual review is pending. | No |
+| [CF-07](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-01-15-INSIGHTS.md) | Reactive Lifetime Model | Reserved in the synthesis. Write the chapter on activation, ownership and dependency. | No |
+| [CF-08](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-08.md) | Reactive Responsibility Model (RRM) | Proposed. Check the seven responsibilities against worked examples. | No |
+| [CF-09](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-09.md) | Reactive Parametricity Model (RPM) | Proposed. Verify the laws with different payloads and identical schedules. | No |
+| [CF-10](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-10.md) | Reactive Operation Model (ROM) | Proposed. Review the model and test the examples against RxJS. | No |
+| [CF-11](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-11.md) | The Five Levels of Reactive Computation | Proposed. Check the four concurrency policies and their subscription times. | No |
+| [CF-12](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-12.md) | The Discrete Mathematical Foundations of Reactive Computation | Examples available. Independent review pending. | No |
+| [CF-13](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-13.md) | The Fundamental Dimensions of Computation | Examples available. Independent review pending. | No |
+| [CF-14](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-14.md) | First-Class Functions and First-Class Event Sources | Examples available. Independent review pending. | No |
+| [CF-15](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-15.md) | The Five Dimensions of Reactive Computation | Apple Conveyor and Live Search examples available. Independent review pending. | No |
+
+## Operator knowledge
+
+[Session plan](https://github.com/hansschenker/rxjs-rag/blob/main/docs/operator-implementation-plan.md) · [Verification records](https://github.com/hansschenker/rxjs-rag/blob/main/docs/operator-implementation-plan.json) · [Operator cards](https://github.com/hansschenker/rxjs-rku/blob/main/cards/README.md) · [Final test run](https://github.com/hansschenker/rxjs-rag/actions/runs/49118689556)
+
+All 114 pipeable names have been reviewed. They map to [110 canonical records](https://github.com/hansschenker/rxjs-rag/blob/main/knowledge/rkus.json) and four aliases. The six starting names count once. OP-22 revisited `scan` and `reduce` and added three new names.
+
+**One verification exception remains.** In [OP-04](https://github.com/hansschenker/rxjs-rag/blob/main/docs/OP-04.md#known-implementation-discrepancy--sequenceequal), RxJS 7.8.2 can return `true` for unequal sequences when the longer input finishes last with unmatched values waiting. The [regression test](https://github.com/hansschenker/rxjs-rag/blob/main/test/reactive.test.ts) reproduces that result. The project excludes it from the verified count.
+
+For the next review, compare both completion orders and check when the [`sequenceEqual` card](https://github.com/hansschenker/rxjs-rku/blob/main/cards/sequenceEqual.md) requires an independent length check.
+
+<details>
+<summary>Show the six starting names and all 22 OP sessions</summary>
+
+**Complete** in this table requires review and scoped verification of every name in the row. Counts cover new names only.
+
+| Session | Pipeable names | Reviewed | Verified | Complete |
+| --- | --- | ---: | ---: | :---: |
+| [Baseline](https://github.com/hansschenker/rxjs-rag/blob/main/docs/operator-implementation-plan.md) | `mergeMap`, `switchMap`, `concatMap`, `exhaustMap`, `scan`, `reduce` | 6/6 | 6/6 | Yes |
+| [OP-01](https://github.com/hansschenker/rxjs-rag/blob/main/docs/OP-01.md) | `map`, `filter`, `tap`, `ignoreElements`, `finalize` | 5/5 | 5/5 | Yes |
+| [OP-02](https://github.com/hansschenker/rxjs-rag/blob/main/docs/OP-02.md) | `take`, `takeLast`, `takeUntil`, `takeWhile`, `first` | 5/5 | 5/5 | Yes |
+| [OP-03](https://github.com/hansschenker/rxjs-rag/blob/main/docs/OP-03.md) | `skip`, `skipLast`, `skipUntil`, `skipWhile`, `elementAt` | 5/5 | 5/5 | Yes |
+| [OP-04](https://github.com/hansschenker/rxjs-rag/blob/main/docs/OP-04.md) | `distinct`, `distinctUntilChanged`, `distinctUntilKeyChanged`, `pairwise`, `sequenceEqual` | 5/5 | 4/5 | **No** |
+| [OP-05](https://github.com/hansschenker/rxjs-rag/blob/main/docs/OP-05.md) | `find`, `findIndex`, `last`, `single`, `isEmpty` | 5/5 | 5/5 | Yes |
+| [OP-06](https://github.com/hansschenker/rxjs-rag/blob/main/docs/OP-06.md) | `count`, `min`, `max`, `every`, `toArray` | 5/5 | 5/5 | Yes |
+| [OP-07](https://github.com/hansschenker/rxjs-rag/blob/main/docs/OP-07.md) | `defaultIfEmpty`, `throwIfEmpty`, `startWith`, `endWith`, `timeout` | 5/5 | 5/5 | Yes |
+| [OP-08](https://github.com/hansschenker/rxjs-rag/blob/main/docs/OP-08.md) | `mergeAll`, `switchAll`, `concatAll`, `exhaustAll`, `combineLatestAll` | 5/5 | 5/5 | Yes |
+| [OP-09](https://github.com/hansschenker/rxjs-rag/blob/main/docs/OP-09.md) | `combineLatestWith`, `withLatestFrom`, `zipWith`, `mergeWith`, `concatWith` | 5/5 | 5/5 | Yes |
+| [OP-10](https://github.com/hansschenker/rxjs-rag/blob/main/docs/OP-10.md) | `mergeScan`, `switchScan`, `expand`, `groupBy`, `zipAll` | 5/5 | 5/5 | Yes |
+| [OP-11](https://github.com/hansschenker/rxjs-rag/blob/main/docs/OP-11.md) | `buffer`, `bufferCount`, `bufferTime`, `bufferToggle`, `bufferWhen` | 5/5 | 5/5 | Yes |
+| [OP-12](https://github.com/hansschenker/rxjs-rag/blob/main/docs/OP-12.md) | `window`, `windowCount`, `windowTime`, `windowToggle`, `windowWhen` | 5/5 | 5/5 | Yes |
+| [OP-13](https://github.com/hansschenker/rxjs-rag/blob/main/docs/OP-13.md) | `debounce`, `debounceTime`, `throttle`, `throttleTime`, `audit` | 5/5 | 5/5 | Yes |
+| [OP-14](https://github.com/hansschenker/rxjs-rag/blob/main/docs/OP-14.md) | `auditTime`, `sample`, `sampleTime`, `delay`, `delayWhen` | 5/5 | 5/5 | Yes |
+| [OP-15](https://github.com/hansschenker/rxjs-rag/blob/main/docs/OP-15.md) | `timeInterval`, `timestamp`, `observeOn`, `subscribeOn`, `raceWith` | 5/5 | 5/5 | Yes |
+| [OP-16](https://github.com/hansschenker/rxjs-rag/blob/main/docs/OP-16.md) | `catchError`, `retry`, `repeat`, `onErrorResumeNextWith`, `retryWhen` | 5/5 | 5/5 | Yes |
+| [OP-17](https://github.com/hansschenker/rxjs-rag/blob/main/docs/OP-17.md) | `share`, `shareReplay`, `connect`, `materialize`, `dematerialize` | 5/5 | 5/5 | Yes |
+| [OP-18](https://github.com/hansschenker/rxjs-rag/blob/main/docs/OP-18.md) | `mapTo`, `pluck`, `concatMapTo`, `mergeMapTo`, `switchMapTo` | 5/5 | 5/5 | Yes |
+| [OP-19](https://github.com/hansschenker/rxjs-rag/blob/main/docs/OP-19.md) | `combineAll`, `exhaust`, `flatMap`, `repeatWhen`, `timeoutWith` | 5/5 | 5/5 | Yes |
+| [OP-20](https://github.com/hansschenker/rxjs-rag/blob/main/docs/OP-20.md) | `multicast`, `publish`, `publishBehavior`, `publishLast`, `publishReplay` | 5/5 | 5/5 | Yes |
+| [OP-21](https://github.com/hansschenker/rxjs-rag/blob/main/docs/OP-21.md) | `combineLatest`, `concat`, `merge`, `race`, `zip` | 5/5 | 5/5 | Yes |
+| [OP-22](https://github.com/hansschenker/rxjs-rag/blob/main/docs/OP-22.md) | `refCount`, `onErrorResumeNext`, `partition` | 3/3 | 3/3 | Yes |
+| **Total** | **114 distinct names** | **114/114** | **113/114** | **No** |
+
+The [API index](https://github.com/hansschenker/rxjs-rag/blob/main/knowledge/api-index.json) still labels `mergeMap`, `switchMap`, `concatMap` and `exhaustMap` as `unclassified` at both entry points. Their OP records are verified. Check those eight API labels separately when updating the index.
+
+</details>
+
+## Supercard buckets
+
+[Production roadmap](https://github.com/hansschenker/rxjs-operator-supercard) · [Card inventory](https://github.com/hansschenker/rxjs-operator-supercard/blob/main/manifest/operators.json)
+
+**B01 remains open.** All five cards are written. Run the [behavioral tests](https://github.com/hansschenker/rxjs-operator-supercard/blob/main/package.json) for all five and review the four designs awaiting approval. The next bucket, B02, covers `scan`, `pairwise`, `distinct`, `distinctUntilChanged` and `distinctUntilKeyChanged`.
+
+| Item | Card | Design | Runtime tests | Complete |
+| --- | --- | --- | --- | :---: |
+| B01.1 | [`map`](https://github.com/hansschenker/rxjs-operator-supercard/blob/main/cards/B01-projection-selection/map/README.md) | Approved | Pending | No |
+| B01.2 | [`filter`](https://github.com/hansschenker/rxjs-operator-supercard/blob/main/cards/B01-projection-selection/filter/README.md) | Pending | Pending | No |
+| B01.3 | [`partition`](https://github.com/hansschenker/rxjs-operator-supercard/blob/main/cards/B01-projection-selection/partition/README.md) | Pending | Pending | No |
+| B01.4 | [`mapTo`](https://github.com/hansschenker/rxjs-operator-supercard/blob/main/cards/B01-projection-selection/mapTo/README.md) | Pending | Pending | No |
+| B01.5 | [`pluck`](https://github.com/hansschenker/rxjs-operator-supercard/blob/main/cards/B01-projection-selection/pluck/README.md) | Pending | Pending | No |
+
+<details>
+<summary>Show all 17 Supercard buckets</summary>
+
+The inventory counts cards by operator source file. The `onErrorResumeNextWith` card also covers the legacy pipeable alias `onErrorResumeNext`. That accounts for the difference between 113 cards and 114 OP names.
+
+| Bucket | Behavior | Written | Verified | Complete |
+| --- | --- | ---: | ---: | :---: |
+| B01 | Projection and selection | 5/5 | 0/5 | No |
+| B02 | State and history | 0/5 | 0/5 | No |
+| B03 | Take and skip | 0/8 | 0/8 | No |
+| B04 | Search and quantification | 0/9 | 0/9 | No |
+| B05 | Reduction and aggregation | 0/5 | 0/5 | No |
+| B06 | Sequence construction and combination | 0/6 | 0/6 | No |
+| B07 | Multi-source coordination | 0/7 | 0/7 | No |
+| B08 | Flattening — merge and concat | 0/7 | 0/7 | No |
+| B09 | Flattening — switch and exhaust | 0/6 | 0/6 | No |
+| B10 | Higher-order coordination and recursion | 0/6 | 0/6 | No |
+| B11 | Time-based gating and sampling | 0/8 | 0/8 | No |
+| B12 | Time shifting, scheduling and measurement | 0/6 | 0/6 | No |
+| B13 | Buffering | 0/5 | 0/5 | No |
+| B14 | Windowing and grouping | 0/6 | 0/6 | No |
+| B15 | Lifetime, recovery and repetition | 0/10 | 0/10 | No |
+| B16 | Connection and sharing | 0/9 | 0/9 | No |
+| B17 | Observation and protocol | 0/5 | 0/5 | No |
+| **Total** | **17 buckets** | **5/113** | **0/113** | **No** |
+
+</details>
+
+## Clean Code batches
+
+[RxJS Explained](https://github.com/hansschenker/rxjs-explained) · [RxJS Clean Code](https://github.com/hansschenker/rxjs-clean-code) · [Batch reports](https://github.com/hansschenker/rxjs-clean-code#collaboration-with-rxjs-explained)
+
+**B-05 is the next proposed batch.** Compare three ways to start passing values. `skip` drops a fixed count, `skipWhile` passes the first value that fails the predicate and all later values, and `skipUntil` opens when its control source emits. Then implement each operator and check its values, subscription lifetime and cancellation against RxJS 7.8.2.
+
+| Batch | Operators | Evidence or next step | Complete |
+| --- | --- | --- | :---: |
+| [B-01](https://github.com/hansschenker/rxjs-clean-code/blob/main/docs/CC-02-operator-batch-01.md) | `map`, `filter`, `tap` | 30 tests passed | Yes |
+| [B-02](https://github.com/hansschenker/rxjs-clean-code/blob/main/docs/CC-02-operator-batch-02.md) | `mapTo`, `pluck`, `pairwise` | 57 tests passed | Yes |
+| [B-03](https://github.com/hansschenker/rxjs-clean-code/blob/main/docs/CC-02-operator-batch-03.md) | `distinct`, `distinctUntilChanged`, `distinctUntilKeyChanged` | 103 tests passed | Yes |
+| [B-04](https://github.com/hansschenker/rxjs-clean-code/blob/main/docs/CC-02-operator-batch-04.md) | `take`, `takeWhile`, `takeUntil` | 150 tests passed | Yes |
+| [B-05](https://github.com/hansschenker/rxjs-clean-code/blob/main/docs/CC-02-operator-batch-04.md#batch-outcome) | `skip`, `skipWhile`, `skipUntil` | Proposed. Start with the explanations. | No |
+
+The test counts are cumulative. Four batches cover 12 verified operators. Add later batches as their scope is agreed.
+
+## Updating the workplan
+
+After each session, link the evidence in the relevant row, update **Complete**, and refresh the summary and date above. Keep OP review and verification counts separate. For B work, include the project name with the number.
+
+Maintained by Hans Schenker with ChatGPT (OpenAI).
