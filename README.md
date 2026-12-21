@@ -3,11 +3,14 @@
 **CF · OP · B**  
 RxJS 7.8.2 · Last checked 21 December 2026
 
+**Next session** — [CF-08](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-08.md), [CF-09](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-09.md) and [CF-10](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-10.md), followed by a final review. [Last session](#session-review--21-december-2026) · [Session format](#session-format)
+
 ## Where to resume
 
 | Series | Current position | Next step | Complete |
 | --- | --- | --- | :---: |
-| [CF · Conceptual Foundations](#conceptual-foundations) | 5 of the original 6 accepted. CF-07 is reserved. CF-08 through CF-15 are proposals. | Review CF-06 and the original synthesis, then write CF-07. | No |
+| [CF · Original foundations](#conceptual-foundations) | CF-01 through CF-06 accepted within scope. | [Final acceptance record](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-SYNTHESIS.md#acceptance-record) | **Yes** |
+| [CF · Extensions](#conceptual-foundations) | CF-07 accepted. CF-08 through CF-15 await review. | Review the responsibility, parametricity and operation models in CF-08, CF-09 and CF-10. | No |
 | [OP · Pipeable operator catalogue](#operator-knowledge) | All 22 sessions reviewed. All 114 public names mapped. | No further OP session is scheduled. | **Yes** |
 | [OP · Behavioral verification](#operator-knowledge) | 113 of 114 names verified within scope. | Review the OP-04 exception for `sequenceEqual`. | No |
 | [B · Supercards](#supercard-buckets) | B01 has 5 cards written, 0 verified. B02 through B17 are planned. | Test B01 and review the four remaining designs. | No |
@@ -21,7 +24,7 @@ The two B lists use similar numbers. **B01** identifies a Supercard bucket. **B-
 
 [Chapter index](https://github.com/hansschenker/rxjs-cf) · [Original acceptance record](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-SYNTHESIS.md#acceptance-record) · [CF-01 through CF-15 synthesis](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-01-15-INSIGHTS.md)
 
-The original agreement covers CF-01 through CF-06. All six have passed their scoped technical checks. In this table **Complete** means the project also records conceptual acceptance. Later proposals have their own review status.
+**7 of 15 accepted.** CF-01 through CF-06 form the original agreement. CF-07 is the first accepted extension. In this table **Complete** means the chapter has passed its conceptual review within the stated scope.
 
 | ID | Foundation | Evidence or remaining work | Complete |
 | --- | --- | --- | :---: |
@@ -30,8 +33,8 @@ The original agreement covers CF-01 through CF-06. All six have passed their sco
 | [CF-03](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-03.md) | Global Workflow Semantics | Accepted within scope. | Yes |
 | [CF-04](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-04.md) | Feedback and Control Theory | Accepted within scope. | Yes |
 | [CF-05](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-05.md) | Semantic Equivalence | Accepted within scope. | Yes |
-| [CF-06](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-06.md) | Semantic Correctness and Verification | [Checks passed](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-06-evidence.md). Final conceptual review is pending. | No |
-| [CF-07](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-01-15-INSIGHTS.md) | Reactive Lifetime Model | Reserved in the synthesis. Write the chapter on activation, ownership and dependency. | No |
+| [CF-06](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-06.md) | Semantic Correctness and Verification | [Accepted](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-06-evidence.md#final-review-and-acceptance). All 36 obligations pass. The late-viewer test detects unwanted replay. | Yes |
+| [CF-07](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-07.md) | The Reactive Lifetime Model | [Accepted within scope](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-07-evidence.md). 20 tests cover activation, ownership and dependency. | Yes |
 | [CF-08](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-08.md) | Reactive Responsibility Model (RRM) | Proposed. Check the seven responsibilities against worked examples. | No |
 | [CF-09](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-09.md) | Reactive Parametricity Model (RPM) | Proposed. Verify the laws with different payloads and identical schedules. | No |
 | [CF-10](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-10.md) | Reactive Operation Model (ROM) | Proposed. Review the model and test the examples against RxJS. | No |
@@ -145,8 +148,28 @@ The inventory counts cards by operator source file. The `onErrorResumeNextWith` 
 
 The test counts are cumulative. Four batches cover 12 verified operators. Add later batches as their scope is agreed.
 
-## Updating the workplan
+## Session format
 
-After each session, link the evidence in the relevant row, update **Complete**, and refresh the summary and date above. Keep OP review and verification counts separate. For B work, include the project name with the number.
+Work on **three numbered items, then hold a final review**. Keep the original series IDs. Choose three consecutive items where possible. If one requires more evidence, leave it open and record what would settle it.
+
+1. **Intuition** — explain each item with a concrete example and predict the outcome.
+2. **Specification** — state the expected behavior, the assumptions and a case that would contradict it.
+3. **Verification** — check each prediction independently and link the evidence in the corresponding row.
+
+**Final review** — summarize what the three items taught us, what remains open and which three items come next. Update the date, summary and **Complete** column. Keep OP review separate from behavioral verification. Identify the project for each B item.
+
+## Session review — 21 December 2026
+
+This session covered two named foundations and the workplan update. The next session starts a group of three consecutive CF chapters.
+
+| Item | Result | Complete |
+| --- | --- | :---: |
+| [CF-06 · Final review and acceptance](https://github.com/hansschenker/rxjs-cf/commit/fa96d018cdef373a6a65958d42aa08eea29dcf70) | A viewer who joined after the first value exposed a difference between live sharing and replay. [153 tests passed](https://github.com/hansschenker/rxjs-cf/actions/runs/50765991623). | Yes |
+| [CF-07 · Reactive Lifetime Model](https://github.com/hansschenker/rxjs-cf/commit/0053668c28e57f9a19c30049ddd413165a037fc1) | Closing admission at 35 ms still lets B start at 90 ms. Ending the workflow at 35 ms prevents that start. [173 tests passed in total](https://github.com/hansschenker/rxjs-cf/actions/runs/50767224930), including 444 timing comparisons inside one test. | Yes |
+| [Workplan](#where-to-resume) | Linked both decisions and recorded the three-item session format. | Yes |
+
+**What we learned.** To verify a lifetime requirement, check who received each value and which connections remained open. An extra delivery can occur with identical upstream lifetimes. A queue can start a request after its input has closed.
+
+**Next three items** — review how [CF-08](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-08.md) assigns responsibilities, which laws [CF-09](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-09.md) preserves when payloads change, and how [CF-10](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-10.md) distinguishes operations with similar types. Finish with a review of those three findings.
 
 Maintained by Hans Schenker with ChatGPT (OpenAI).
