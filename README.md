@@ -5,6 +5,8 @@ RxJS 7.8.2 · Last checked 21 December 2026
 
 **Next session** — [CF-08](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-08.md), [CF-09](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-09.md) and [CF-10](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-10.md), followed by a final review. [Last session](#session-review--21-december-2026) · [Session format](#session-format)
 
+**[Ideas backlog](BACKLOG.md)** — Collect new ideas here. We’ll choose what to pursue once all five workplan series are complete.
+
 ## Where to resume
 
 | Series | Current position | Next step | Complete |
