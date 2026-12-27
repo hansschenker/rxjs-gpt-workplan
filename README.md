@@ -3,6 +3,10 @@
 **CF · OP · B · AD**  
 RxJS 7.8.2 · Last updated 27 December 2026
 
+**[Final goal and Definition of Achieved](GOAL.md)** · Open
+
+A business user describes a scenario in free-form text or Reactive BDD. The system automatically constructs a typed RxJS pipeline, explains each decision and independently checks the behavior against the agreed rules. The [acceptance demonstration](GOAL.md#acceptance-demonstration) defines how we will know we have achieved this.
+
 **Next session** — [CF-11](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-11.md), [CF-12](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-12.md) and [CF-13](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-13.md), followed by a final review. [Last session](#session-review--27-december-2026) · [Session format](#session-format)
 
 **[Ideas backlog](BACKLOG.md)** — Collect new ideas here. We’ll choose what to pursue once all five workplan series are complete.
