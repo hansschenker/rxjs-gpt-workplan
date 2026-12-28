@@ -1,20 +1,29 @@
 # RxJS workplan
 
-**CF · OP · B · AD**  
-RxJS 7.8.2 · Last updated 27 December 2026
+**Priority 1 · [RxJS Deep Dive video course](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-workplan.md)**  
+RxJS 7.8.2 · Last updated 28 December 2026
+
+**Next session** · [Module 01, Two keys and a station search](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-workplan.md#where-to-resume). Start with **01.2, How did Berlin get back on the screen?** Follow with **01.3, Can the final screen hide a mistake?** The [opening video](https://netxpert.ch/rxjs-deep-dive-course-gpt/) is 01.1 and the [three samples](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/tree/main/labs/video-course/01) are tested.
+
+**Target** · 29 December 2026 to 17 January 2027. Plan one module each calendar day, including weekends and New Year’s Day. [20-day calendar](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-workplan.md#production-calendar) · [All 60 video and sample pairs](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-course-outline.md) · [Latest production review](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-workplan.md#review-log)
+
+The video course comes first in the weekly agenda and daily standup until all 20 modules pass review. Start at the first unfinished pair in the course workplan. A missed date leaves that pair at the front. The five research tracks retain their order and completion records.
+
+**[Video storage](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-workplan.md#browser-delivery)** · Keep all new videos outside GitHub. Arrange external playback for Lesson 00 before retiring its existing copy. Track production and publication separately while hosting is pending.
+
+**First research session after the course** · [CF-11](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-11.md), [CF-12](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-12.md) and [CF-13](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-13.md), followed by a final review. [Last research review](#session-review--27-december-2026) · [Session format](#session-format)
 
 **[Final goal and Definition of Achieved](GOAL.md)** · Open
 
 A business user describes a scenario in free-form text or Reactive BDD. The system automatically constructs a typed RxJS pipeline, explains each decision and independently checks the behavior against the agreed rules. The [acceptance demonstration](GOAL.md#acceptance-demonstration) defines how we will know we have achieved this.
 
-**Next session** — [CF-11](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-11.md), [CF-12](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-12.md) and [CF-13](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-13.md), followed by a final review. [Last session](#session-review--27-december-2026) · [Session format](#session-format)
-
-**[Ideas backlog](BACKLOG.md)** — Collect new ideas here. We’ll choose what to pursue once all five workplan series are complete.
+**[Ideas backlog](BACKLOG.md)** — Collect new ideas here. We’ll choose what to pursue once the course and all five research tracks are complete.
 
 ## Where to resume
 
 | Series | Current position | Next step | Complete |
 | --- | --- | --- | :---: |
+| [Video course · Priority 1](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-workplan.md) | [Production review](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-workplan.md#review-log) records published videos, tested samples and accepted modules. | Finish the earliest open pair, then review all three pairs in that module. | No |
 | [CF · Original foundations](#conceptual-foundations) | CF-01 through CF-06 accepted within scope. | [Final acceptance record](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-SYNTHESIS.md#acceptance-record) | **Yes** |
 | [CF · Extensions](#conceptual-foundations) | CF-07 through CF-10 accepted within scope. CF-11 through CF-15 await review. | Review four search policies, two apple counters and a queue of deliveries in CF-11 through CF-13. | No |
 | [OP · Pipeable operator catalogue](#operator-knowledge) | All 22 sessions reviewed. All 114 public names mapped. | No further OP session is scheduled. | **Yes** |
@@ -229,13 +238,21 @@ The roadmap specifies **one operator per session**, originally aiming for one pe
 
 ## Session format
 
-Work on **three numbered items, then hold a final review**. For AD, follow its original one-operator-per-session roadmap and review that page before proceeding. Keep the original series IDs. Choose three consecutive items where possible. If one requires more evidence, leave it open and record what would settle it.
+**Video course** · One module per session. Each video is followed by a runnable TypeScript sample. Follow Intuition → Specification → Verification. Apply the [session checklist](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-workplan.md#session-checklist), review playback and English captions, run the sample tests and record the next open pair. Mark the video course complete when all 60 pairs are published, the final index has been checked and all 20 module reviews are recorded. Then resume CF-11 through CF-13.
+
+**Research sessions** · Work on **three numbered items, then hold a final review**. For AD, follow its original one-operator-per-session roadmap and review that page before proceeding. Keep the original series IDs. Choose three consecutive items where possible. If one requires more evidence, leave it open and record what would settle it.
 
 1. **Intuition** — explain each item with a concrete example and predict the outcome.
 2. **Specification** — state the expected behavior, the assumptions and a case that would contradict it.
 3. **Verification** — check each prediction independently and link the evidence in the corresponding row.
 
 **Final review** — summarize what the three items taught us, what remains open and which items come next (three by default, one for AD). Update the date, summary and **Complete** column. Keep OP review separate from behavioral verification. Identify the project for each B item.
+
+## Session review — 28 December 2026
+
+The [video course outline and Module 01 samples](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/commit/028892e0ca05cbd087555dd7a37601f4a0871f91) are ready. One of the 60 videos is published. All four checks for the first three samples passed. The [20-day production plan](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-workplan.md) takes priority over the research batch proposed on 27 December. No research acceptance status changed.
+
+The first full test of the pace is Module 02 on 30 December. Check whether we can publish three new videos with their samples and English captions in one session. Use the [production review log](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-workplan.md#review-log) to revise the forecast if necessary.
 
 ## Session review — 27 December 2026
 

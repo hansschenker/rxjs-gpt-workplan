@@ -2,7 +2,7 @@
 
 [Return to the current workplan](README.md#where-to-resume)
 
-Collect ideas here while we finish CF, OP, Supercards, Clean Code and AD. An entry has no deadline and does not change the next session, the order of work or the completion counts.
+The [video course](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-workplan.md) has first priority. Collect ideas here while we finish it and the five research tracks. An entry has no deadline and does not change the next session, the order of work or the completion counts.
 
 ## Ideas for later
 
