@@ -3,13 +3,13 @@
 **Priority 1 · [RxJS Deep Dive video course](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-workplan.md)**  
 RxJS 7.8.2 · Last updated 28 December 2026
 
-**Next session** · [Module 01, Two keys and a station search](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-workplan.md#where-to-resume). Start with **01.2, How did Berlin get back on the screen?** Follow with **01.3, Can the final screen hide a mistake?** The [opening video](https://netxpert.ch/rxjs-deep-dive-course-gpt/) is 01.1 and the [three samples](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/tree/main/labs/video-course/01) are tested.
+**Next production session** · [Module 02, How LINQ made queries composable](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-course-outline.md#module-02--how-linq-made-queries-composable). Begin with 02.1. [Module 01 is ready offline](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-workplan.md#review-log) with three captioned videos and three tested code samples. The [original web introduction](https://netxpert.ch/rxjs-deep-dive-course-gpt/) remains available. Hans will test the local editions on YouTube.
 
 **Target** · 29 December 2026 to 17 January 2027. Plan one module each calendar day, including weekends and New Year’s Day. [20-day calendar](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-workplan.md#production-calendar) · [All 60 video and sample pairs](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-course-outline.md) · [Latest production review](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-workplan.md#review-log)
 
-The video course comes first in the weekly agenda and daily standup until all 20 modules pass review. Start at the first unfinished pair in the course workplan. A missed date leaves that pair at the front. The five research tracks retain their order and completion records.
+The video course comes first in the weekly agenda and daily standup until all 20 modules pass review. Start production at the first unfinished local pair. Track public playback separately while uploads are pending. A missed date leaves that pair at the front. The five research tracks retain their order and completion records.
 
-**[Video storage](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-workplan.md#browser-delivery)** · Keep videos and bundles in the [local course folder](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-workplan.md#local-course-folder), under `videos/01/` through `videos/20/`. Keep them outside GitHub. Arrange external playback for Lesson 00 before retiring its existing copy. Track production and publication separately while hosting is pending.
+**[Video storage](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-workplan.md#browser-delivery)** · Keep videos and bundles in the [local course folder](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-workplan.md#local-course-folder), under `videos/Module-01/` through `videos/Module-20/`. Keep them outside GitHub. Arrange external playback for Lesson 00 before retiring its existing copy. Track production and publication separately while hosting is pending.
 
 **First research session after the course** · [CF-11](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-11.md), [CF-12](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-12.md) and [CF-13](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-13.md), followed by a final review. [Last research review](#session-review--27-december-2026) · [Session format](#session-format)
 
@@ -23,7 +23,7 @@ A business user describes a scenario in free-form text or Reactive BDD. The syst
 
 | Series | Current position | Next step | Complete |
 | --- | --- | --- | :---: |
-| [Video course · Priority 1](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-workplan.md) | [Production review](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-workplan.md#review-log) records published videos, tested samples and accepted modules. | Finish the earliest open pair, then review all three pairs in that module. | No |
+| [Video course · Priority 1](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-workplan.md) | [Production review](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-workplan.md#review-log) records published videos, tested samples and accepted modules. | Prepare 02.1–02.3. Check public links for Module 01 when they are available. | No |
 | [CF · Original foundations](#conceptual-foundations) | CF-01 through CF-06 accepted within scope. | [Final acceptance record](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-SYNTHESIS.md#acceptance-record) | **Yes** |
 | [CF · Extensions](#conceptual-foundations) | CF-07 through CF-10 accepted within scope. CF-11 through CF-15 await review. | Review four search policies, two apple counters and a queue of deliveries in CF-11 through CF-13. | No |
 | [OP · Pipeable operator catalogue](#operator-knowledge) | All 22 sessions reviewed. All 114 public names mapped. | No further OP session is scheduled. | **Yes** |
@@ -250,7 +250,7 @@ The roadmap specifies **one operator per session**, originally aiming for one pe
 
 ## Session review — 28 December 2026
 
-The [video course outline and Module 01 samples](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/commit/028892e0ca05cbd087555dd7a37601f4a0871f91) are ready. One of the 60 videos is published. All four checks for the first three samples passed. The [20-day production plan](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-workplan.md) takes priority over the research batch proposed on 27 December. No research acceptance status changed.
+The [video course outline and Module 01 samples](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/commit/028892e0ca05cbd087555dd7a37601f4a0871f91) are ready. Three of the 60 videos are ready locally. One original edition is published. All four checks for the first three samples passed. The [20-day production plan](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-workplan.md) takes priority over the research batch proposed on 27 December. No research acceptance status changed.
 
 The first full test of the pace is Module 02 on 30 December. Check whether we can publish three new videos with their samples and English captions in one session. Use the [production review log](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-workplan.md#review-log) to revise the forecast if necessary.
 
