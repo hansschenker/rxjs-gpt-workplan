@@ -9,7 +9,7 @@ RxJS 7.8.2 · Last updated 28 December 2026
 
 The video course comes first in the weekly agenda and daily standup until all 20 modules pass review. Start at the first unfinished pair in the course workplan. A missed date leaves that pair at the front. The five research tracks retain their order and completion records.
 
-**[Video storage](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-workplan.md#browser-delivery)** · Keep all new videos outside GitHub. Arrange external playback for Lesson 00 before retiring its existing copy. Track production and publication separately while hosting is pending.
+**[Video storage](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-workplan.md#browser-delivery)** · Keep videos and bundles in the [local course folder](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-workplan.md#local-course-folder), under `videos/01/` through `videos/20/`. Keep them outside GitHub. Arrange external playback for Lesson 00 before retiring its existing copy. Track production and publication separately while hosting is pending.
 
 **First research session after the course** · [CF-11](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-11.md), [CF-12](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-12.md) and [CF-13](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-13.md), followed by a final review. [Last research review](#session-review--27-december-2026) · [Session format](#session-format)
 
