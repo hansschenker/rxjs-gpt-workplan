@@ -3,7 +3,7 @@
 **Priority 1 · [RxJS Deep Dive video course](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-workplan.md)**  
 RxJS 7.8.2 · Last updated 30 December 2026
 
-**Next production session** · [Module 03, From pull to push at Microsoft](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-course-outline.md#module-03--from-pull-to-push-at-microsoft). Start with 03.1 and compare a loop with a subscription to the same four cards. [Modules 01 and 02 are ready offline](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-workplan.md#review-log) with six captioned videos and six tested examples. The [original web introduction](https://netxpert.ch/rxjs-deep-dive-course-gpt/) remains the one public video. Hans will test the local editions on YouTube.
+**Next production session** · [Module 04, How Rx reached JavaScript](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-course-outline.md#module-04--how-rx-reached-javascript). Start with 04.1. Trace the mouse positions 10, 16 and 13, then release the button and check that the next move is ignored. [Modules 01–03 are ready offline](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-workplan.md#review-log) with nine captioned videos and nine tested samples. The [original web introduction](https://netxpert.ch/rxjs-deep-dive-course-gpt/) remains the one public video. Hans will test the local editions on YouTube.
 
 **Target** · 29 December 2026 to 17 January 2027. Plan one module each calendar day, including weekends and New Year’s Day. [20-day calendar](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-workplan.md#production-calendar) · [All 60 video and sample pairs](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-course-outline.md) · [Latest production review](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-workplan.md#review-log)
 
@@ -23,7 +23,7 @@ A business user describes a scenario in free-form text or Reactive BDD. The syst
 
 | Series | Current position | Next step | Complete |
 | --- | --- | --- | :---: |
-| [Video course · Priority 1](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-workplan.md) | [Production review](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-workplan.md#review-log) records published videos, tested samples and accepted modules. | Prepare 03.1–03.3. Check public links for Modules 01 and 02 when available. | No |
+| [Video course · Priority 1](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-workplan.md) | [Production review](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-workplan.md#review-log) records published videos, tested samples and accepted modules. | Prepare 04.1–04.3. Check public links for Modules 01–03 when available. | No |
 | [CF · Original foundations](#conceptual-foundations) | CF-01 through CF-06 accepted within scope. | [Final acceptance record](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-SYNTHESIS.md#acceptance-record) | **Yes** |
 | [CF · Extensions](#conceptual-foundations) | CF-07 through CF-10 accepted within scope. CF-11 through CF-15 await review. | Review four search policies, two apple counters and a queue of deliveries in CF-11 through CF-13. | No |
 | [OP · Pipeable operator catalogue](#operator-knowledge) | All 22 sessions reviewed. All 114 public names mapped. | No further OP session is scheduled. | **Yes** |
@@ -250,9 +250,17 @@ The roadmap specifies **one operator per session**, originally aiming for one pe
 
 ## Session review — 30 December 2026
 
+### Module 03 · From pull to push at Microsoft
+
+[Module 03](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/commit/3a08188c4b8df4ac73d4ce48b0e31a0f83ebdce4) is ready offline a day ahead of its calendar target. The three videos run for 8 min 7 s with 21 chapters and 105 English cues. All [13 new tests](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/3a08188c4b8df4ac73d4ce48b0e31a0f83ebdce4/labs/video-course/03/module.test.mts) and the 16 earlier tests passed. [Offline review](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/3a08188c4b8df4ac73d4ce48b0e31a0f83ebdce4/videos/03/README.md#local-review) covered the extracted player, English captions, eight lab settings and the rebuild from source. The MP4s and bundle remain private.
+
+Nine of 60 videos are ready locally. One original edition is public. There are 17 more modules to produce before the target of 17 January. Continue with [04.1 · How far did the mouse move?](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-course-outline.md#module-04--how-rx-reached-javascript). Confirm public playback separately once links are available. The research priorities are unchanged.
+
+### Module 02 · How LINQ made queries composable
+
 [Module 02, How LINQ made queries composable](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/commit/a0ebdd556000d9172c456f3b73d98bfe543187e7) is ready offline. The three new videos run for 8 min 2.5 s with 21 chapters and 105 English cues. All [12 new checks](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/a0ebdd556000d9172c456f3b73d98bfe543187e7/labs/video-course/02/module.test.mts) and the four earlier checks passed. [Local playback review](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/a0ebdd556000d9172c456f3b73d98bfe543187e7/videos/02/README.md#local-review) covered caption controls, seeking and the three interactive examples. No video masters or bundles were added to GitHub.
 
-Six of 60 videos are ready locally. One original edition is public. The local production target of 17 January still fits the 18 remaining sessions. The publication date depends on hosting and playback review. Continue with [03.1](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-course-outline.md#module-03--from-pull-to-push-at-microsoft). Research priorities stay in place.
+After Module 02, six of 60 videos were ready locally. One original edition was public. The 17 January target still fit the 18 remaining sessions. The publication date depends on hosting and playback review. The next pair was [03.1](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/video-course-outline.md#module-03--from-pull-to-push-at-microsoft). Research priorities stay in place.
 
 ## Session review — 28 December 2026
 
